@@ -46,3 +46,5 @@ Automated reasoning tools and large language models were used to assist with pro
 ## License
 
 Dual license (see `LICENSE`): CC-BY-4.0 for the manuscript and documentation; MIT for the original Lean formalizations and verification scripts.
+
+**Zenodo DOI:** [`10.5281/zenodo.25807436`](https://doi.org/10.5281/zenodo.25807436)
