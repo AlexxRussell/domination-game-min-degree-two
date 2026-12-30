@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "finished": "2026-12-30T18:57:42Z",
+  "lean": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "theorems": [
+    "DomGame.not_half_conjecture_min_degree_two",
+    "DomGame.infinite_disconnected_7_13",
+    "DomGame.infinite_disconnected_10_19",
+    "DomGame.not_half_conjecture_min_degree_two_connected",
+    "DomGame.infinite_connected_13_25"
+  ],
+  "axioms_allowed": ["propext", "Classical.choice", "Quot.sound"],
+  "flags": "-t0 -j2 -DwarningAsError=true",
+  "leanchecker_fresh_seconds": {"AuditDomGame": 23},
+  "sha256": {
+    "DomGame/Defs.lean": "349cfa02d7c473db5925b6fcd80e87ed6b55f424e4b3df8ab70070b52242f1ce",
+    "DomGame/H13.lean": "13e02958ec820cbd327403c0a80dbaef4bdb996adfcc6101f6660fcaef9dcf10",
+    "DomGame/Arms.lean": "ce8abfce640485abbb34982158f01e477cbe811725b350b89e911f1100a0482d",
+    "AuditDomGame.lean": "aed3757be1a97b5fac73fb47bd6e0a544042ecf594b40ba9df95c276b36fcdeb",
+    "build.sh": "63f6fdc173ae889d738fc8bd3d337227cc972f5e7478db6afa26930032970f61",
+    "crosscheck.sh": "46015a1e7d9de795c9ae7b82a18749237373692912aa03d1fc802aea981058c1",
+    ".build/DomGame/Defs.olean": "ab334ae9bc15677447deb683b62524754da8e5de570486a85ab2ef674bb4b3dd",
+    ".build/DomGame/H13.olean": "39fc9c872530225713ab947191d3bc43e574c7eebdff0bf5dc9f43f2a8064142",
+    ".build/DomGame/Arms.olean": "f68bae96cf26d2435dc5252f68955302d191a27905b06e18367acfa5e943d94d",
+    ".build/AuditDomGame.olean": "e8bb4c496a598d94dab061d4dcbf78ae5b53bab3ee31da197dcf5ebe0df4e299",
+    "axioms.txt": "6e707936f833e404f4a999335b19a02cf7ed1a53362cbd2737d54ca8b48b3cc4"
+  }
+}

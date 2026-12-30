@@ -1,0 +1,279 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=26mm,right=26mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{173858}
+\definecolor{sea}{HTML}{086562}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={Counterexamples to the minimum-degree-two 1/2-conjecture for the domination game},
+  pdfauthor={Alexander J. D. Russell},
+  pdfsubject={Domination game, game domination number, minimum degree two},
+  pdfkeywords={domination game, game domination number, 1/2-conjecture, minimum degree two, counterexample, Continuation Principle}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title[Counterexamples to the minimum-degree-two $1/2$-conjecture]{Counterexamples to the minimum-degree-two $1/2$-conjecture for the domination game}
+\author[Alexander J. D. Russell]{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{30 December 2026}
+\subjclass[2020]{05C57, 05C69, 91A43}
+\keywords{domination game, game domination number, $1/2$-conjecture, minimum degree two, counterexample, Continuation Principle}
+
+\begin{document}
+
+\begin{abstract}
+Bujt\'as, Ir\v{s}i\v{c}, and Klav\v{z}ar (2022) conjectured that every finite simple graph $G$ of order $n$ and minimum degree $\delta(G)\ge 2$ has game domination number $\gamma_g(G)\le \lceil n/2\rceil$. We refute this conjecture completely, both for general graphs and for connected graphs, and show that no uniform additive error restores the $n/2$ bound. First, we give a self-contained, computer-free proof using a gadget $F_k$ of order $6k+1$ consisting of a centre joined by length-two connectors to $k$ disjoint $5$-cycles: the disjoint union $F_3\sqcup F_3$ is an edge-minimal $\delta=2$ graph of order $38$ with $\gamma_g(F_3\sqcup F_3)=20>19$, and linking $t\ge 2$ copies of $F_4$ by a path through their fourth connectors produces a connected graph $G_{25t}$ of order $25t$, minimum degree $2$, and maximum degree $4$ with $\gamma_g(G_{25t})\ge 13t>\lceil 25t/2\rceil$ (and exact equality $\gamma_g(G_{50})=26$). Second, we exhibit a smaller subcubic counterexample $H\sqcup H$ of order $26$ and minimum degree $2$ satisfying $\gamma_g(kH)=\gamma_g'(kH)=7k$ for all $k\ge 1$ (ratio $7/13>1/2$), certified by a nine-row Staller strategy table of $106$ replies. None of these counterexamples is traceable, so Rall's $1/2$-conjecture for traceable graphs remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In the \emph{domination game} on a finite simple graph $G=(V,E)$, two players, Dominator (D) and Staller (S), alternate choosing vertices of $G$ with Dominator moving first. Writing $N[v]=\{v\}\cup N(v)$ for the closed neighbourhood of $v$ and $W\subseteq V$ for the set of currently undominated (\emph{white}) vertices, a vertex $v\in V$ is a \emph{legal move} if $W\cap N[v]\ne\varnothing$. Playing $v$ updates the white set to $W_v=W\setminus N[v]$. Notice that a dominated vertex remains legal whenever it has at least one white neighbour. The game ends when $W=\varnothing$. Dominator aims to minimise the total number of moves and Staller aims to maximise it; the optimal total length is the \emph{game domination number} $\gamma_g(G)$, and the corresponding value when Staller moves first is $\gamma_g'(G)$.
+
+Douglas Rall conjectured that every traceable graph $G$ of order $n$ satisfies $\gamma_g(G)\le \lceil n/2\rceil$. In their study of $1/2$-conjectures and claw-free graphs, Bujt\'as, Ir\v{s}i\v{c}, and Klav\v{z}ar~\cite{BIK2022} proved Rall's bound for claw-free cubic graphs, established $\gamma_g(G)\le \lceil 11n/20\rceil$ for claw-free graphs with $\delta(G)\ge 2$, and proposed the following broader conjecture (Conjecture~1.2 of~\cite{BIK2022}, formalised in~\cite{FC2026} as \texttt{half\_conjecture\_min\_degree\_two}).
+
+\begin{quote}
+\textbf{Conjecture (Bujt\'as, Ir\v{s}i\v{c}, and Klav\v{z}ar~\cite{BIK2022}).}
+If $G$ is a finite simple graph of order $n$ with minimum degree $\delta(G)\ge 2$, then $\gamma_g(G)\le \lceil n/2\rceil$.
+\end{quote}
+
+We prove that this conjecture is false, both without a connectivity assumption and with connectivity enforced, and that even $\gamma_g(G)\le n/2+C$ fails for every constant $C$.
+
+\begin{theorem}\label{thm:main}
+The minimum-degree-two $1/2$-conjecture fails strongly:
+\begin{enumerate}
+\item \emph{(Computer-free, edge-minimal.)} For every $t\ge 2$, the graph $tF_3$ of order $19t$, minimum degree $2$, and maximum degree $3$ satisfies $\gamma_g(tF_3)\ge 10t>\lceil 19t/2\rceil$. In particular, $F_3\sqcup F_3$ has order $38$ and $\gamma_g(F_3\sqcup F_3)=\gamma_g'(F_3\sqcup F_3)=20>19$.
+\item \emph{(Computer-free, connected.)} For every $t\ge 2$, the connected graph $G_{25t}$ of order $25t$, minimum degree $2$, and maximum degree $4$ satisfies $\gamma_g(G_{25t})\ge 13t>\lceil 25t/2\rceil$, exceeding $n/2$ by at least $t/2$. In particular, $G_{50}$ has order $50$ and $\gamma_g(G_{50})=26>25$.
+\item \emph{(Smaller subcubic ratio $7/13$.)} There is a $2$-connected girth-$5$ graph $H$ of order $13$ and minimum degree $2$ such that $\gamma_g(kH)=\gamma_g'(kH)=7k$ for every integer $k\ge 1$. In particular, $H\sqcup H$ has order $26$, minimum degree $2$, maximum degree $3$, and $\gamma_g(H\sqcup H)=\gamma_g'(H\sqcup H)=14>13$.
+\end{enumerate}
+\end{theorem}
+
+Adding disjoint copies of $C_4$ and $\Theta(2,2,3)$ (whose pass-game values are exactly $2$ and $3$) to $2H$ or $3H$ yields counterexamples at $n=26$, $n=39$, every even $n\ge 30$, and every odd $n\ge 43$, hence at every order $n\ge 42$. Connecting two copies of $H$ via a common vertex $z$ attached to vertex $2$ in each copy gives a $27$-vertex unit $U$ whose centre-marked pass-game value is $14$ (checked over $304{,}932$ states), yielding connected counterexamples $J_k$ of order $27k$ with $\gamma_g(J_k)=14k$ ($28>27$ at $k=2$). Because Theorem~\ref{thm:main}(2) already furnishes a completely computer-free connected family $G_{25t}$, we present $J_k$ only as a remark. None of our counterexamples contains a Hamiltonian path, so Rall's conjecture~\cite{BIK2022} remains open.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Write $d(W)$ and $s(W)$ for the optimal number of remaining moves from white set $W\subseteq V$ with Dominator or Staller to move next, respectively. Then $d(\varnothing)=s(\varnothing)=0$, and for nonempty $W$,
+\[
+d(W)=1+\min_{v} s(W_v),\qquad s(W)=1+\max_{v} d(W_v),
+\]
+where the extrema range over all legal moves $v\in V$. In particular, $\gamma_g(G)=d(V)$ and $\gamma_g'(G)=s(V)$. Since every legal move strictly shrinks $|W|$, the game always ends in at most $n$ moves.
+
+We recall the standard Continuation Principle of Kinnersley, West, and Zamani~\cite{KWZ2013}, included here for completeness.
+
+\begin{lemma}[Continuation Principle~\cite{KWZ2013}]\label{lem:cont}
+Let $G$ be a finite simple graph and let $U\subseteq W\subseteq V(G)$. Then $d(U)\le d(W)$ and $s(U)\le s(W)$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $|W|$. If $U=\varnothing$, then $d(U)=s(U)=0\le d(W),s(W)$. Assume $U\ne\varnothing$.
+
+For $s$, choose a legal move $v$ on $U$ attaining $s(U)=1+d(U_v)$. Since $U\subseteq W$, the move $v$ is legal on $W$ and satisfies $U_v\subseteq W_v$ with $|W_v|<|W|$. By induction, $s(U)=1+d(U_v)\le 1+d(W_v)\le s(W)$.
+
+For $d$, choose a legal move $v$ on $W$ attaining $d(W)=1+s(W_v)$. If $v$ is legal on $U$, then $U_v\subseteq W_v$ and $|W_v|<|W|$, so $d(U)\le 1+s(U_v)\le 1+s(W_v)=d(W)$. Otherwise $N[v]\cap U=\varnothing$, so $U\subseteq W_v$. Taking any legal move $u$ on $U$, we have $U_u\subseteq U\subseteq W_v$, and induction gives $d(U)\le 1+s(U_u)\le 1+s(W_v)=d(W)$.
+\end{proof}
+
+We also use an elementary pass-game tool to decouple disjoint unions cleanly.
+
+\begin{lemma}[Pass-game additivity]\label{lem:pass}
+On a finite simple graph $G$, consider the auxiliary game in which only Dominator may pass at cost $0$ (handing the turn to Staller; Staller may not pass, so consecutive passes cannot occur), while real moves cost $1$ and strictly shrink $W$. Define $A(\varnothing)=B(\varnothing)=0$ and, for nonempty $W$,
+\[
+B(W)=1+\max_{v} A(W_v),\qquad A(W)=\min\Bigl\{B(W),\;1+\min_{v} B(W_v)\Bigr\}.
+\]
+Symmetrically, when only Staller may pass at cost $0$, define $C(\varnothing)=F(\varnothing)=0$ and
+\[
+C(W)=1+\min_{v} F(W_v),\qquad F(W)=\max\Bigl\{C(W),\;1+\max_{v} C(W_v)\Bigr\}.
+\]
+Then for any disjoint union $G_1\sqcup\cdots\sqcup G_k$, both $\gamma_g$ and $\gamma_g'$ lie between $\sum_{j=1}^k A(V(G_j))$ and $\sum_{j=1}^k F(V(G_j))$.
+\end{lemma}
+
+\begin{proof}
+For the lower bound, whenever Dominator plays in a component $G_j$, Staller replies in $G_j$ if it remains unfinished, and otherwise plays in any unfinished component, always following an optimal strategy for $B$ locally. Projected onto any single component $G_j$, no two consecutive Dominator moves occur without an intervening Staller move, so the local history is a legal D-start play in the D-pass game (inserting a virtual pass before an initial Staller move and between consecutive Staller moves). Thus $G_j$ absorbs at least $A(V(G_j))$ real moves. The upper bound is completely symmetric: Dominator replies in the component just played by Staller whenever it remains unfinished and follows an optimal strategy for $C$, yielding an S-start play in the S-pass game on each component and at most $F(V(G_j))$ real moves.
+\end{proof}
+
+\section{Computer-free refutation: $F_3\sqcup F_3$ and connected $G_{25t}$}\label{sec:elem}
+
+For each integer $k\ge 3$, define the simple graph $F_k$ of order $6k+1$ and size $7k$ as follows: start with a central vertex $c$ and $k$ pairwise disjoint arms indexed $i=1,\dots,k$, where arm $i$ consists of a connector $x_i$ and a $5$-cycle $C_i=(a_i,b_i,d_i,e_i,f_i,a_i)$ with root $a_i$; add the edges $cx_i$ and $x_ia_i$ for each $i$, and no others. Then $\deg(c)=k$, $\deg(a_i)=3$, and all other vertices have degree $2$, so $\delta(F_k)=2$ and every edge has an endpoint of degree $2$.
+
+\begin{lemma}\label{lem:Fk}
+Let $k\ge 3$, and consider a local domination game on $F_k$ in which initially $c$, all $5k$ cycle vertices, and at least three connectors are white (any remaining connectors may start dominated). Under any turn order with no two consecutive Dominator moves (allowing Staller to start or take extra turns), Staller can force at least $3k+1$ moves.
+\end{lemma}
+
+\begin{proof}
+Call a move a \emph{hit} on cycle $C_i$ if it newly dominates at least one vertex of $C_i$. Because no closed neighbourhood meets two distinct cycles, each move hits at most one cycle. Call a move hitting no cycle an \emph{extra}, so that the total number of moves equals the sum of hits over all $k$ cycles plus the number of extras.
+
+Examine a single cycle $C_i$. If its first hit is the connector $x_i$, only the root $a_i$ is covered, leaving the four-vertex path $b_i\text{--}d_i\text{--}e_i\text{--}f_i$ white; since every move covers at most three cycle vertices, $C_i$ requires at least three hits in total. If its first hit is a vertex of $C_i$, exactly three vertices are covered, leaving an adjacent white pair $\{u,w\}$. Call such a pair \emph{pending} until the next hit on $C_i$. Because $C_i$ has length $5$, the two cycle neighbours $u',w'$ of $\{u,w\}$ outside $\{u,w\}$ are distinct, and $u'$ is adjacent to $u$ but not to $w$ (and to no vertex of any other cycle). Playing $u'$ newly dominates $u$ and leaves $w$ alone on $C_i$, ensuring a third hit; we call this \emph{splitting} the pair. Consequently, a cycle can finish in two hits only if its pending pair is cleared in one move (a \emph{saving}, worth one move). Writing $E$ for the number of extras and $S$ for the number of savings, the total number of moves is at least $3k+E-S$.
+
+\emph{Phase 1 (before $c$ is played).} Initially, $c$ is white, at least three connectors are white, every cycle is either intact or has received two hits leaving only its root white, and $P=E=S=0$, where $P$ is the number of pending pairs.
+\begin{itemize}
+\item If Staller is to move in this invariant (at the start or on an extra turn), she plays $c$, which dominates $c$ and all remaining white connectors, giving $E=1$, $S=0$, $P=0$, and enters Phase~2.
+\item If Dominator opens an intact cycle $C_i$ at distance $2$ from its root ($d_i$ or $e_i$), leaving $\{f_i,a_i\}$ or $\{a_i,b_i\}$ pending, Staller immediately splits it by playing $e_i$ or $d_i$ respectively, hitting only $f_i$ or $b_i$ and leaving $a_i$ as the lone white vertex on $C_i$. This preserves the invariant and strictly decreases the number of intact cycles.
+\end{itemize}
+
+Eventually Dominator makes a first move $m$ in this invariant that is not $d_i$ or $e_i$ on an intact cycle.
+\begin{enumerate}
+\item \emph{Case $m=c$.} Then $E=1$, $S=0$, $P=0$, all connectors and $c$ are dominated, and we enter Phase~2.
+\item \emph{Case $m=x_i$ or $m$ hits the lone remaining root $a_i$ of a previously opened cycle.} In every subcase, $m$ creates no pending pair, causes no saving, leaves $C_i$ needing at least three hits overall (if $m=x_i$ on an intact cycle it covers only $a_i$; if $a_i$ was alone it is the third hit), and covers at most one white connector (namely $x_i$). Thus at least two connectors remain white. Staller immediately plays $c$, which is legal because at least two connectors are white (even if $m=x_i$ already dominated $c$). This yields $E=1$, $S=0$, $P=0$, all connectors and $c$ dominated, and enters Phase~2.
+\item \emph{Case $m\in\{a_i,b_i,f_i\}$ on an intact cycle $C_i$.} This creates one pending pair on $C_i$ and covers at most one white connector (only $x_i$ when $m=a_i$). Since $c$ is still white, Staller legally plays $x_i$ (even if $x_i$ started dominated). Because $a_i$ is already dominated by $m$, the move $x_i$ hits no cycle ($E=1$); it dominates $c$ and leaves at least two connectors white.
+\begin{itemize}
+\item If Staller immediately gets an extra turn, she plays $c$ (legal since at least two connectors are white), entering Phase~2 with $E=2$, $S=0$, and $P=1$.
+\item Otherwise Dominator takes one move $m'$. If $m'=c$, we enter Phase~2 with $E=2$, $S=0$, $P=1$, and Staller to move. If $m'\ne c$, observe that each connector $x_j$ has neighbourhood $\{c,a_j\}$ with distinct roots $a_j$, so no vertex other than $c$ covers two connectors. Hence at least one connector remains white, and Staller legally plays $c$ next ($E=2$, noting that a legal $m'\ne c$ necessarily hits a cycle because $c$, $x_i$, and $a_i$ are already dominated while every other arm still has its white root), dominating all connectors. Meanwhile $m'$ either cleared the pending pair ($S=1,P=0$), split it ($S=0,P=0$), or left at most two pending pairs ($S=0,P\le 2$). We enter Phase~2.
+\end{itemize}
+\end{enumerate}
+
+\emph{Phase 2 (all connectors and $c$ are dominated).} On every Staller turn (including extra turns), Staller follows a fixed rule: (i) if $P\ge 1$, split a pending pair; (ii) otherwise, if an intact cycle $C_j$ remains, play $x_j$ (legal since $a_j$ is white, leaving $P=0$ and forcing at least three hits on $C_j$); (iii) otherwise, play any legal move on an unfinished cycle (when $P=0$ and no intact cycle remains, every unfinished cycle was either opened through its connector, forcing at least three hits in total, or has already received at least two hits, so finishing it yields at least three hits; no further move can create a pending pair or achieve a saving). Because all connectors and $c$ are already dominated in Phase~2, splitting at $a_i$ affects no other cycle and no white connector.
+
+Consider the two possible entry states to Phase~2:
+\begin{itemize}
+\item \emph{Subcase A: $E-S\ge 1$ and $P=0$.} (Covers Cases~1 and~2, Phase~1 extra turns, and Case~3 when $m'$ cleared or split the pair.) Before every Dominator turn, $P=0$, so Dominator cannot make a saving and can create at most one pending pair, which Staller splits back to $P=0$. Extra Staller turns keep $P=0$. Thus $E-S\ge 1$ persists until termination.
+\item \emph{Subcase B: $E=2$, $S=0$, and $P\le 2$.} (If $m'=c$ in Case~3, Staller splits the single pending pair immediately on her first Phase~2 move, yielding $P=0\le 2$.) Maintain the invariant before every Dominator turn that either ($S=0$ and $P\le 2$) or ($S=1$ and $P=0$). If $S=0$ and $P\le 2$: a non-saving move by Dominator increases $P$ by at most $1$ (to at most $3$), and Staller's reply reduces $P$ by $1$ back to at most $2$; a saving move by Dominator sets $S=1$, hits only the saved cycle, and leaves $P\le 1$, which Staller splits (if $P=1$) to reach $S=1,P=0$. Once $S=1,P=0$, Subcase~A applies and no second saving is possible. Extra Staller turns only reduce $P$.
+\end{itemize}
+In all cases, at termination $E-S\ge 1$, so the game lasts at least $3k+1$ moves.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1) and~(2)]
+For~(1), Lemma~\ref{lem:Fk} applies to $F_3$ with all three connectors white, yielding $A(V(F_3))\ge 10$ (indeed $A=B=C=F=10$). By Lemma~\ref{lem:pass}, $\gamma_g(tF_3)\ge 10t>\lceil 19t/2\rceil$ for all $t\ge 2$, and $\gamma_g'(tF_3)\ge 10t$. For $t=2$, $F_3\sqcup F_3$ has order $38$, size $42$, $\delta=2$, $\Delta=3$, and every edge has an endpoint of degree $2$.
+
+For~(2), take $t\ge 2$ disjoint copies of $F_4$ (order $25$ each) and link their fourth connectors $x_4^{(1)},\dots,x_4^{(t)}$ into a path by adding the $t-1$ edges $x_4^{(j)}x_4^{(j+1)}$ ($1\le j<t$). Call this graph $G_{25t}$. It is connected of order $25t$, with $\delta(G_{25t})=2$ and $\Delta(G_{25t})=4$. Deleting the centre $c^{(1)}$ of copy~$1$ disconnects $G_{25t}$ into four components (arms $1,2,3$ of copy~$1$, plus the remainder), so $G_{25t}$ has no Hamiltonian path. Let $U=V(G_{25t})\setminus\{x_4^{(1)},\dots,x_4^{(t)}\}$. Once every $x_4^{(j)}$ is dominated, every added edge $x_4^{(j)}x_4^{(j+1)}$ has both endpoints dominated and therefore affects neither white sets nor move legality. The game from $U$ thus splits identically into $t$ disjoint games on $F_4$, each starting with its centre, all $20$ cycle vertices, and exactly three connectors white. By Lemmas~\ref{lem:cont}, \ref{lem:pass}, and~\ref{lem:Fk},
+\[
+\gamma_g(G_{25t})\ge d(U)\ge t\cdot 13=13t>\lceil 25t/2\rceil.
+\]
+
+For the matching upper bounds on $F_3\sqcup F_3$ ($20$) and $G_{50}$ ($26$), Dominator plays $c^{(1)}$ on move~$1$, and on his second turn plays $c^{(2)}$ unless Staller has already played $c^{(2)}$. Because at least three connectors of copy~$2$ are untouched by $c^{(1)}$ and no move other than $c^{(2)}$ covers two of them, $c^{(2)}$ is legal if needed. Thus after at most two extras, both centres and all connectors are dominated and at most one cycle has been hit once. Thereafter, whenever Staller makes a second hit on a cycle, Dominator finishes it immediately if any white vertex remains: after an opening triple at most two whites remain (and any two vertices of a $5$-cycle share a closed neighbourhood), while after an opening singleton at $a_i$ the four whites are $\{b_i,d_i,e_i,f_i\}$ and every legal second hit removes at least two of them ($a_i,b_i,f_i$ remove two; $d_i,e_i$ remove three), leaving at most two whites. When not responding in that way, Dominator finishes any cycle possible in one move, or else hits three consecutive whites on an intact $5$-cycle (leaving two white vertices, which form a pending pair) or on a four-white path (leaving one white vertex). Thus every cycle receiving its second hit is either finished immediately or left with at most two white vertices (which Dominator finishes immediately if Staller made that second hit) or at most one white vertex (if Dominator made the second hit on a four-white path), so every cycle uses at most three hits. This gives $\gamma_g(F_3\sqcup F_3)\le 2+6\cdot 3=20$ and $\gamma_g(G_{50})\le 2+8\cdot 3=26$. (For Staller-start on $F_3\sqcup F_3$, exact pass-game computation in Section~\ref{sec:verif} gives $A=B=C=F=10$ for $F_3$, whence Lemma~\ref{lem:pass} yields $\gamma_g'(F_3\sqcup F_3)=20$.)
+\end{proof}
+
+\section{A $26$-vertex subcubic counterexample with ratio $7/13$}\label{sec:H26}
+
+Let $H$ be the graph on vertex set $V(H)=\{0,1,2,3,4,5,6,7,8,9,a,b,c\}$ (with $a=10$, $b=11$, $c=12$) formed by the union of the two $5$-cycles $(0,5,a,3,8,0)$ and $(1,6,b,4,9,1)$ and the three paths $(0,c,1)$, $(a,2,b)$, and $(c,7,2)$. Then $H$ has $13$ vertices, $16$ edges, seven vertices of degree~$2$ ($\{3,4,5,6,7,8,9\}$), six vertices of degree~$3$ ($\{0,1,2,a,b,c\}$), and hence $\delta(H)=2$ and $\Delta(H)=3$. It is $2$-connected, contains the Hamiltonian path $3,8,0,5,a,2,7,c,1,6,b,4,9$, and has girth~$5$ (since the two $5$-cycles are vertex-disjoint and connected only by the tree on $\{2,7,c\}$ attaching at pairwise non-adjacent vertices $\{0,1,a,b\}$).
+
+The automorphism group of $H$ contains a Klein four-group $V_4=\{\mathrm{id},\alpha,\beta,\alpha\beta\}$ generated by the commuting involutions
+\[
+\alpha=(0\,1)(5\,6)(8\,9)(3\,4)(a\,b),\qquad
+\beta=(0\,a)(1\,b)(2\,c)(3\,8)(4\,9).
+\]
+
+\begin{lemma}\label{lem:baseH}
+For $u\subseteq V(H)$, define:
+\begin{itemize}
+\item $\mathrm{two}(u)$: $u\setminus N[v]\ne\varnothing$ for all $v\in V(H)$;
+\item $\mathrm{three}_D(u)$: for every $v\in V(H)$, $u\setminus N[v]$ is nonempty and there exists $w\in V(H)$ meeting both $u\setminus N[v]$ and its complement inside $u\setminus N[v]$;
+\item $\mathrm{three}_S(u)$: there exists a legal $v$ with $\mathrm{two}(u\setminus N[v])$.
+\end{itemize}
+Then $\mathrm{two}(u)\implies A(u)\ge 2$, and $\mathrm{three}_D(u)\wedge\mathrm{three}_S(u)\implies A(u)\ge 3$. Moreover, since $H$ is triangle-free with $\delta(H)\ge 2$, having $|u\setminus N[v]|\ge 2$ for all $v$ implies $\mathrm{three}_D(u)$.
+\end{lemma}
+
+\begin{proof}
+If $\mathrm{two}(u)$ holds, then $u$ is nonempty and every legal move leaves a nonempty set, so $B(u)\ge 2$ and $1+\min_v B(u_v)\ge 2$, whence $A(u)\ge 2$.
+
+If $\mathrm{three}_D(u)$ and $\mathrm{three}_S(u)$ hold, choosing a legal $v$ with $\mathrm{two}(u_v)$ yields $B(u)\ge 1+A(u_v)\ge 3$. Moreover, for any legal $v$, $\mathrm{three}_D(u)$ furnishes $w\in V(H)$ legal on $u_v$ that leaves $(u_v)_w$ nonempty, so $A((u_v)_w)\ge 1$, giving $B(u_v)\ge 2$ and $1+B(u_v)\ge 3$. Hence $A(u)\ge 3$. Finally, if $|u_v|\ge 2$, pick distinct $x,y\in u_v$: if $xy\notin E(H)$ take $w=x$, while if $xy\in E(H)$ take a neighbour $w\ne y$ of $x$ (which is non-adjacent to $y$ because $H$ is triangle-free); then $w$ covers $x$ and misses $y$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Staller's nine-row strategy table proving $A(V(H))\ge 7$. Each row gives $k$, the white set $W$, Staller's reply to a Dominator pass (\texttt{-}), and Staller's reply to every legal Dominator move $d$.}\label{tab:strat}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$k$ & White set $W$ & Replies (\texttt{d:s}, pass is \texttt{-}) \\
+\midrule
+7 & \texttt{0123456789abc} & \texttt{-:7 0:5 1:6 2:7 3:8 4:9 5:0 6:1 7:2 8:3 9:4 a:5 b:6 c:7} \\
+6 & \texttt{01345689ab} & \texttt{-:2 0:c 1:c 2:3 3:2 4:2 5:2 6:2 8:c 9:c a:2 b:2 c:8} \\
+5 & \texttt{01345689} & \texttt{-:3 0:c 1:c 3:a 4:b 5:0 6:1 8:c 9:c a:3 b:4 c:5} \\
+4 & \texttt{013568} & \texttt{-:b 0:b 1:c 3:a 5:0 6:c 8:b 9:1 a:3 b:1 c:1} \\
+4 & \texttt{013589} & \texttt{-:4 0:4 1:c 3:4 4:1 5:4 6:1 8:4 9:c a:3 c:1} \\
+4 & \texttt{034589} & \texttt{-:1 0:1 1:4 3:1 4:c 5:0 8:1 9:c a:3 b:1 c:4} \\
+5 & \texttt{0234578a} & \texttt{-:4 0:5 2:c 3:4 4:b 5:0 7:2 8:3 9:b a:5 b:7 c:2} \\
+4 & \texttt{023578a} & \texttt{-:b 0:5 2:c 3:b 5:0 7:2 8:b a:5 b:2 c:7} \\
+5 & \texttt{0235678ac} & \texttt{-:1 0:5 1:b 2:c 3:1 5:0 6:7 7:1 8:b a:5 b:1 c:2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(3)]
+Each row $(k,W)$ in Table~\ref{tab:strat} covers the pass \texttt{-} together with every legal Dominator move $d$ on $W$ (all $106$ entries are valid). For each entry \texttt{d:s}, set $Z=W$ if $d=\texttt{-}$ and $Z=W\setminus N[d]$ otherwise; then $s$ is legal on $Z$ ($N[s]\cap Z\ne\varnothing$), and the residual white set $u=Z\setminus N[s]$ with target $r=k-1-\mathbf{1}[d\ne\texttt{-}]$ satisfies $\mathrm{two}(u)$ when $r=2$, $\mathrm{three}_D(u)\wedge\mathrm{three}_S(u)$ when $r=3$, or lies in the $V_4$-orbit of a row $(r,W')$ in Table~\ref{tab:strat} when $4\le r\le 6$. Because $r<k$ strictly on every transition, induction on $k$ together with Lemma~\ref{lem:baseH} and $V_4$-symmetry proves $A(V(H))\ge 7$.
+
+Exact dynamic programming over all $506$ reachable white subsets of $H$ further confirms $A(V(H))=B(V(H))=C(V(H))=F(V(H))=7$. Applying Lemma~\ref{lem:pass} yields $\gamma_g(kH)=\gamma_g'(kH)=7k$ for every $k\ge 1$. At $k=2$, $H\sqcup H$ has order $26$, minimum degree $2$, maximum degree $3$, and $\gamma_g(H\sqcup H)=\gamma_g'(H\sqcup H)=14>13$ (independently confirmed without passes over $256{,}540$ canonical unordered two-copy states).
+\end{proof}
+
+\begin{remark}[Spectrum of orders and connected unit $U$]\label{rem:orders}
+Exact pass-game evaluation gives $(A,B,C,F)=(2,2,2,2)$ for $C_4$ and $(3,3,3,3)$ for $\Theta(2,2,3)$. Adding disjoint copies of $C_4$ and $\Theta(2,2,3)$ to $2H$ or $3H$ gives minimum-degree-two counterexamples at orders $26$, $39$, all even $n\ge 30$, and all odd $n\ge 43$ (hence all $n\ge 42$). Similarly, adding a vertex $z$ adjacent to vertex $2$ in each copy of $H\sqcup H$ creates a $27$-vertex unit $U$ with $(A,B,C,F)=(14,14,14,14)$ when $z$ is marked dominated and $(13,13,13,13)$ when $z$ is played (computed over $304{,}932$ and $171{,}396$ reachable white sets, respectively). Linking $k\ge 2$ copies of $U$ by a path or clique on their centres yields connected $\delta=2$, $\Delta=4$ counterexamples of order $27k$ with $\gamma_g=14k$ ($28>27$ at $k=2$).
+\end{remark}
+
+\section{Verification and formalisation}\label{sec:verif}
+
+Table~\ref{tab:summary} summarises the verified witnesses and independent computational checks. All graphs, pass-game values, and the $106$-reply response table were independently verified in Python (standard library only, without bare \texttt{assert} statements, producing identical results under \texttt{python3 -B} and \texttt{python3 -B -O}).
+
+In addition, all main results are formally verified without \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom axioms in a standalone, Mathlib-free Lean~\texttt{v4.37.1} \texttt{module}-mode package under \texttt{lean/} (four modules, $2{,}797$ lines, compiled with \texttt{-t0 -j2 -DwarningAsError=true} with zero errors and zero warnings):
+\begin{itemize}
+\item \texttt{DomGame/Defs.lean} defines \texttt{gameValue} and \texttt{gameDominationNumber} matching the formalised specification in~\cite{FC2026}, together with the Continuation Principle, predominated-edge elimination, the Klein-four automorphism interface, and disjoint-union lower-bound additivity;
+\item \texttt{DomGame/H13.lean} encodes the $13$-vertex graph $H$, verifies its Klein-four automorphisms, and checks all nine rows ($106$ replies) of Table~\ref{tab:strat} inside the kernel using the graph-independent conjunction $\mathrm{three}_D\wedge\mathrm{three}_S$;
+\item \texttt{DomGame/Arms.lean} proves the three-phase lower-bound invariant for $F_k$, the $19t$-vertex family $tF_3$, and the connected path-linked family $G_{25t}$ ($t\ge 2$);
+\item \texttt{AuditDomGame.lean} unfolds all statements down to primitive definitions, checks sanity values $\gamma_g(K_3)=1$ and $\gamma_g(C_5)=3$, and audits all twelve exported declarations.
+\end{itemize}
+The five main theorems:
+\begin{itemize}
+\item \texttt{DomGame.\allowbreak not\_half\_conjecture\_min\_degree\_two} ($26$ vertices, $\gamma_g\ge 14$),
+\item \texttt{DomGame.\allowbreak infinite\_disconnected\_7\_13} ($13k$ vertices, $\gamma_g\ge 7k$, $k\ge 1$),
+\item \texttt{DomGame.\allowbreak infinite\_disconnected\_10\_19} ($19t$ vertices, $\gamma_g\ge 10t$),
+\item \texttt{DomGame.\allowbreak not\_half\_conjecture\_min\_degree\_two\_connected} ($50$ vertices, $\gamma_g\ge 26$),
+\item \texttt{DomGame.\allowbreak infinite\_connected\_13\_25} ($25t$ vertices, $\gamma_g\ge 13t$, $t\ge 2$),
+\end{itemize}
+depend strictly on the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The compiled root module passed independent replay by \texttt{leanchecker -v --fresh} (exit~$0$) and by the independent kernel \texttt{nanoda\_bin} ($3{,}227$ declarations, zero errors). Bridging the standalone definitions to Mathlib's \texttt{SimpleGraph}/\texttt{Finset} types is routine and lies outside the Mathlib-free build.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of verified counterexamples and component blocks.}\label{tab:summary}
+\small
+\begin{tabular}{@{}lccrrcc@{}}
+\toprule
+Graph / state & Order $n$ & $\delta,\Delta$ & $\lceil n/2\rceil$ & $(A,B,C,F)$ & Connected & Traceable \\
+\midrule
+$F_3$ & $19$ & $2,3$ & $10$ & $(10,10,10,10)$ & yes & no \\
+$F_3\sqcup F_3$ & $38$ & $2,3$ & $19$ & $\gamma_g=\gamma_g'=20$ & no & no \\
+$F_4$ ($x_4$ marked) & $25$ & $2,4$ & $13$ & $(13,13,13,13)$ & yes & no \\
+$G_{50}$ & $50$ & $2,4$ & $25$ & $\gamma_g=26$ & yes & no \\
+$H$ & $13$ & $2,3$ & $7$ & $(7,7,7,7)$ & yes & yes \\
+$H\sqcup H$ & $26$ & $2,3$ & $13$ & $\gamma_g=\gamma_g'=14$ & no & no \\
+$U$ ($z$ marked) & $27$ & $2,4$ & $14$ & $(14,14,14,14)$ & yes & no \\
+$J_2$ & $54$ & $2,4$ & $27$ & $\gamma_g=28$ & yes & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgements and Use of Automated Tools}
+
+Automated reasoning tools and large language models were used to assist with proof search, computational verification, manuscript preparation, and formalization.
+All mathematical definitions, arguments, and statements remain the sole responsibility of the author.
+All calculations were independently re-verified by deterministic Python scripts, and all main theorems are formally verified in Lean~\texttt{v4.37.1} with independent replay by \texttt{leanchecker} and \texttt{nanoda\_bin}.
+
+\begin{thebibliography}{9}
+
+\bibitem{BIK2022}
+C.~Bujt\'as, V.~Ir\v{s}i\v{c}, and S.~Klav\v{z}ar,
+\emph{$1/2$-conjectures on the domination game and claw-free graphs},
+European J. Combin. \textbf{101} (2022), 103467, arXiv:2010.14273.
+
+\bibitem{KWZ2013}
+W.~B.~Kinnersley, D.~B.~West, and R.~Zamani,
+\emph{Extremal problems for game domination number},
+SIAM J. Discrete Math. \textbf{27} (2013), 2090--2107.
+
+\bibitem{FC2026}
+Google DeepMind,
+\emph{Formal Conjectures},
+file \texttt{DominationGame.lean} (\texttt{Arxiv/2010.14273}), 2026.
+
+\end{thebibliography}
+
+\end{document}

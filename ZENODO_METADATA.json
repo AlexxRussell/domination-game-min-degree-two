@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "Counterexamples to the minimum-degree-two 1/2-conjecture for the domination game",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-30",
+    "description": "Complete refutation and standalone Mathlib-free Lean v4.37.1 module-mode formalization disproving the minimum-degree-two 1/2-conjecture for the domination game (Bujtas, Irsic, and Klavzar, Eur. J. Combin. 101 (2022), 103467, arXiv:2010.14273), both for unrestricted graphs and for connected graphs, and ruling out any uniform additive error above n/2. Includes a computer-free edge-minimal family t*F_3 (order 38, value 20 at t=2), a computer-free connected family G_{25t} (order 50, value 26 at t=2, ratio 13/25), and a smaller subcubic family k*H (order 26, value 14 at k=2, ratio 7/13) certified by a 9-row, 106-reply Staller strategy table. Verified by stock Lean 4.37.1, leanchecker --fresh, and nanoda_bin (3,227 declarations, standard axioms only).",
+    "creators": [
+      {
+        "name": "Russell, Alexander J. D.",
+        "orcid": "0009-0005-1759-4460"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1.0.0",
+    "language": "eng",
+    "keywords": [
+      "domination game",
+      "game domination number",
+      "1/2-conjecture",
+      "minimum degree two",
+      "counterexample",
+      "Lean 4"
+    ],
+    "notes": "Dual license: CC-BY-4.0 for the manuscript and explanatory text; MIT for original Lean formalizations, verification scripts, and companion data.",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AlexxRussell/domination-game-min-degree-two/releases/tag/v1.0.0",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  }
+}

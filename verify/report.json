@@ -1,0 +1,182 @@
+{
+  "direct_no_pass_minimax": {
+    "H13_union_H13": {
+      "canonical_states": 256540,
+      "gamma_g": 14,
+      "gamma_g_prime": 14
+    }
+  },
+  "graphs": {
+    "F3": {
+      "components": [
+        19
+      ],
+      "connected": true,
+      "edge_minimal_delta_ge_2": true,
+      "m": 21,
+      "max_deg": 3,
+      "min_deg": 2,
+      "n": 19
+    },
+    "F3_union_F3": {
+      "components": [
+        19,
+        19
+      ],
+      "connected": false,
+      "del_0_components": 4,
+      "edge_minimal_delta_ge_2": true,
+      "m": 42,
+      "max_deg": 3,
+      "min_deg": 2,
+      "n": 38
+    },
+    "F4": {
+      "components": [
+        25
+      ],
+      "connected": true,
+      "edge_minimal_delta_ge_2": true,
+      "m": 28,
+      "max_deg": 4,
+      "min_deg": 2,
+      "n": 25
+    },
+    "G50_connected": {
+      "components": [
+        50
+      ],
+      "connected": true,
+      "del_0_components": 4,
+      "edge_minimal_delta_ge_2": false,
+      "m": 57,
+      "max_deg": 4,
+      "min_deg": 2,
+      "n": 50
+    },
+    "G75_connected": {
+      "components": [
+        75
+      ],
+      "connected": true,
+      "del_0_components": 4,
+      "edge_minimal_delta_ge_2": false,
+      "m": 86,
+      "max_deg": 4,
+      "min_deg": 2,
+      "n": 75
+    },
+    "H13": {
+      "components": [
+        13
+      ],
+      "connected": true,
+      "edge_minimal_delta_ge_2": false,
+      "girth": 5,
+      "hamiltonian_path": [
+        3,
+        8,
+        0,
+        5,
+        10,
+        2,
+        7,
+        12,
+        1,
+        6,
+        11,
+        4,
+        9
+      ],
+      "m": 16,
+      "max_deg": 3,
+      "min_deg": 2,
+      "n": 13,
+      "two_connected": true
+    },
+    "H13_union_H13": {
+      "components": [
+        13,
+        13
+      ],
+      "connected": false,
+      "edge_minimal_delta_ge_2": false,
+      "m": 32,
+      "max_deg": 3,
+      "min_deg": 2,
+      "n": 26
+    },
+    "J54_connected": {
+      "components": [
+        54
+      ],
+      "connected": true,
+      "del_26_components": 3,
+      "edge_minimal_delta_ge_2": false,
+      "m": 69,
+      "max_deg": 4,
+      "min_deg": 2,
+      "n": 54
+    }
+  },
+  "pass_games_abcf": {
+    "C4": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "F": 2,
+      "states": 6
+    },
+    "F3": {
+      "A": 10,
+      "B": 10,
+      "C": 10,
+      "F": 10,
+      "k": 3,
+      "white_conns": 3
+    },
+    "F4_x4_marked": {
+      "A": 13,
+      "B": 13,
+      "C": 13,
+      "F": 13,
+      "k": 4,
+      "white_conns": 3
+    },
+    "H13": {
+      "A": 7,
+      "B": 7,
+      "C": 7,
+      "F": 7,
+      "states": 506
+    },
+    "Theta_2_2_3": {
+      "A": 3,
+      "B": 3,
+      "C": 3,
+      "F": 3,
+      "states": 16
+    },
+    "U27_z_marked": {
+      "A": 14,
+      "B": 14,
+      "C": 14,
+      "F": 14,
+      "states": 304932
+    },
+    "U27_z_played": {
+      "A": 13,
+      "B": 13,
+      "C": 13,
+      "F": 13,
+      "states": 171396
+    }
+  },
+  "reference_lean_sha256": "2944818f0e3635b43e9f3d95a77bdcc4e86120a12a59c1da0db2e711f82804ae",
+  "status": "PASS",
+  "strategy_table_H13": {
+    "automorphism_group_size": 4,
+    "rows": 9,
+    "total_replies": 106
+  }
+}
